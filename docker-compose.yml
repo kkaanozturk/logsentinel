@@ -1,0 +1,7 @@
+services:
+  logsentinel:
+    build: .
+    read_only: true
+    volumes:
+      - /var/log/auth.log:/logs/auth.log:ro
+    command: ["/logs/auth.log", "--type", "ssh", "--format", "json"]
